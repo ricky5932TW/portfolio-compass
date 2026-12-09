@@ -74,3 +74,14 @@ Milestone v1.1 closes the highest-impact local-first usability gaps on top of th
 | 2. Empty-State Onboarding & Preset Templates | 0/0 | Not started | - |
 | 3. Unified Neo-Fintech Theme & P&L Color Mode | 0/0 | Not started | - |
 | 4. Brand Social Assets & Responsive Verification | 0/0 | Not started | - |
+
+## Backlog
+
+### Phase 999.1: 使用投資決策平台簡化介面與後端接口 (BACKLOG)
+
+**Goal:** 提醒使用投資決策平台去簡化介面與後端接口
+**Requirements:** TBD
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (promote with /gsd-review-backlog when ready)
