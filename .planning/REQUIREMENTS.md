@@ -53,20 +53,20 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FX-01 | Pending | Pending |
-| FX-02 | Pending | Pending |
-| FX-03 | Pending | Pending |
-| ONBD-01 | Pending | Pending |
-| ONBD-02 | Pending | Pending |
-| UI-01 | Pending | Pending |
-| UI-02 | Pending | Pending |
-| BRAND-01 | Pending | Pending |
-| BRAND-02 | Pending | Pending |
+| FX-01 | Phase 1 | Pending |
+| FX-02 | Phase 1 | Pending |
+| FX-03 | Phase 1 | Pending |
+| ONBD-01 | Phase 2 | Pending |
+| ONBD-02 | Phase 2 | Pending |
+| UI-01 | Phase 3 | Pending |
+| UI-02 | Phase 3 | Pending |
+| BRAND-01 | Phase 4 | Pending |
+| BRAND-02 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 9 total
-- Mapped to phases: 0
-- Unmapped: 9
+- Mapped to phases: 9
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-12-09*
