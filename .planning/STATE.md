@@ -1,14 +1,20 @@
 ---
-gsd_state_version: 1.0
+gsd_state_version: "1.0"
 milestone: v1.1
-milestone_name: Polish & Usability
-status: ready_to_plan
-last_updated: "2026-12-09T12:06:14+08:00"
+current_phase: 2
+current_phase_name: Empty-State Onboarding & Preset Templates
+status: planning
+stopped_at: Phase 5 context gathered
+last_updated: "2026-12-09T15:23:07.524Z"
+last_activity: 2026-12-09
+last_activity_desc: Phase 01 complete, transitioned to Phase 2
+state_head: 2a05a4e202aa6c64f7fd4662a4a5415b9261fcad
 progress:
-  total_phases: 4
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
+  total_phases: 5
+  completed_phases: 1
+  total_plans: 3
+  completed_plans: 3
+milestone_name: Polish & Usability
 ---
 
 # Project State
@@ -18,21 +24,21 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-09)
 
 **Core value:** Give disciplined investors clear, emotion-free, local-first portfolio allocation visibility and actionable whole-share rebalancing guidance without ever uploading financial data to a server.
-**Current focus:** Phase 1 — Manual FX Rate Management
+**Current focus:** Phase 01 — Manual FX Rate Management
 
 ## Current Position
 
-Phase: 1 of 4 (Manual FX Rate Management)
-Plan: 0 of 0 in current phase
+Phase: 2 — Empty-State Onboarding & Preset Templates
+Plan: Not started
 Status: Ready to plan
-Last activity: 2026-12-09 — Project initialized (4 phases, 9 requirements mapped)
+Last activity: 2026-12-09 — Phase 01 complete, transitioned to Phase 2
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [███░░░░░░░] 25%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
+- Total plans completed: 3
 - Average duration: -
 - Total execution time: 0 hours
 
@@ -44,6 +50,7 @@ Progress: [░░░░░░░░░░] 0%
 | 2. Empty-State Onboarding & Preset Templates | 0 | - | - |
 | 3. Unified Neo-Fintech Theme & P&L Color Mode | 0 | - | - |
 | 4. Brand Social Assets & Responsive Verification | 0 | - | - |
+| 01 | 3 | - | - |
 
 ## Accumulated Context
 
@@ -60,12 +67,16 @@ Recent decisions affecting current work:
 
 None yet.
 
+### Roadmap Evolution
+
+- Phase 5 added: Swing-Trader UX and Decision-First Workflow
+
 ### Blockers/Concerns
 
 - New local users currently have no UI to enter `USD/TWD` or `JPY/TWD` FX rates (`snapshot.fx`), blocking full TWD valuation for foreign assets (addressed in Phase 1).
 
 ## Session Continuity
 
-Last session: 2026-12-09T12:06:14+08:00
-Stopped at: Project initialization complete
-Resume file: None
+Last session: 2026-12-09T15:23:07.399Z
+Stopped at: Phase 5 context gathered
+Resume file: .planning/phases/05-swing-trader-ux-and-decision-first-workflow/05-CONTEXT.md
