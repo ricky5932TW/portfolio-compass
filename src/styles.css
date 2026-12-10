@@ -180,6 +180,17 @@ body::before {
   border-color: var(--accent);
 }
 
+.nav-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+}
+
+.nav-github-link svg {
+  flex-shrink: 0;
+}
+
 /* ======================================================
    670ms OPTICAL CURTAIN & VIEW LAYERS
    ====================================================== */
@@ -1151,10 +1162,20 @@ body::before {
   .hide-sm {
     display: none;
   }
+  #btn-stock {
+    display: none;
+  }
+  .nav-github-link {
+    padding-left: 3px;
+    padding-right: 3px;
+  }
   .nav-btn {
     font-size: 9px;
     padding: 5px 5px;
     letter-spacing: 0.04em;
+  }
+  .nav-github-label {
+    display: none;
   }
   .cover-cta-wrap {
     right: 16px;

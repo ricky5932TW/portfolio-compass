@@ -88,6 +88,11 @@ describe('ATELIER KŌ × Swing-Trader Decision-First UX contract', () => {
     expect(cottonHtml).toContain('VAULT');
     expect(cottonHtml).toContain('LOCAL');
     expect(cottonHtml).toContain('P&amp;L: TW');
+    expect(cottonHtml).toContain('href="https://github.com/ricky5932TW/portfolio-compass"');
+    expect(cottonHtml).toContain('target="_blank"');
+    expect(cottonHtml).toContain('rel="noopener noreferrer"');
+    expect(cottonHtml).toContain('nav-github-link');
+    expect(cottonHtml).toContain('GitHub');
 
     const sumiDemoHtml = renderToStaticMarkup(
       createElement(TopNav, {
@@ -105,6 +110,7 @@ describe('ATELIER KŌ × Swing-Trader Decision-First UX contract', () => {
     expect(sumiDemoHtml).toContain('FOLIO: SUMI');
     expect(sumiDemoHtml).toContain('DEMO');
     expect(sumiDemoHtml).toContain('P&amp;L: INTL');
+    expect(sumiDemoHtml).toContain('href="https://github.com/ricky5932TW/portfolio-compass"');
 
     const toastHtml = renderToStaticMarkup(
       createElement(Toast, { message: 'MANUAL FX SAVED', visible: true }),
