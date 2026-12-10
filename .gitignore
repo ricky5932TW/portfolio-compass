@@ -17,7 +17,12 @@ config.simulation.ini
 vendor/*.tgz
 secrets/
 GEMINI_*.md
+.planning/**/.review-diagnostics/
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+.review-diagnostics/
+__pycache__/
+*.pyc
+.planning/state.json
