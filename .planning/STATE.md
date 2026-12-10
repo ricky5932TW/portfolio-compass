@@ -5,10 +5,10 @@ current_phase: 06
 current_phase_name: 使用投資決策平台簡化介面與後端接口
 status: executing
 stopped_at: Phase 6 context gathered
-last_updated: "2026-12-10T06:28:10.970Z"
+last_updated: "2026-12-10T06:52:56.226Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 06 execution started
-state_head: 2ba33fbab47c802b0d688fb852fdabab1f54c575
+state_head: 379810fafba120210f45bd1844549f1d095ca63c
 progress:
   total_phases: 6
   completed_phases: 2
@@ -31,7 +31,7 @@ See: .planning/PROJECT.md (updated 2026-12-09)
 Phase: 06 (使用投資決策平台簡化介面與後端接口) — EXECUTING
 Plan: 1 of 3
 Status: Executing Phase 06
-Last activity: 2026-12-10 — Phase 06 execution started
+Last activity: 2026-12-10 - Completed quick task 261210-kjg: hide quote server console window in start-local.bat
 
 Progress: [███░░░░░░░] 25%
 
@@ -83,6 +83,7 @@ None yet.
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
 | 20261210 | Remove leftover template copy across views | 2026-12-10 | bb6afe9 | [20261210-remove-template-copy](./quick/20261210-remove-template-copy/) |
+| 261210-kjg | hide quote server console window in start-local.bat | 2026-12-10 | 379810f | [261210-kjg-hide-quote-server-console-window-in-star](./quick/261210-kjg-hide-quote-server-console-window-in-star/) |
 
 ## Session Continuity
 
