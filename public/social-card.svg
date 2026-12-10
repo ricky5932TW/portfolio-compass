@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="持倉羅盤 PORTFOLIO COMPASS">
+  <!-- Cotton paper ground & layered surface -->
+  <rect width="1200" height="630" fill="#ece8df" />
+  <rect x="720" y="72" width="408" height="486" fill="#e4dfd4" />
+
+  <!-- 1px architectural grid lines -->
+  <g stroke="rgba(20,20,19,0.14)" stroke-width="1">
+    <line x1="72" y1="72" x2="1128" y2="72" />
+    <line x1="72" y1="132" x2="1128" y2="132" />
+    <line x1="72" y1="498" x2="1128" y2="498" />
+    <line x1="72" y1="558" x2="1128" y2="558" />
+    <line x1="72" y1="72" x2="72" y2="558" />
+    <line x1="720" y1="72" x2="720" y2="558" />
+    <line x1="1128" y1="72" x2="1128" y2="558" />
+  </g>
+
+  <!-- Left header row -->
+  <rect x="72" y="96" width="8" height="8" fill="#b83218" />
+  <text x="92" y="105" fill="#141413" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="3.2">PORTFOLIO COMPASS</text>
+  <text x="692" y="105" text-anchor="end" fill="rgba(20,20,19,0.56)" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" letter-spacing="1.6">LOCAL-FIRST // TAIPEI</text>
+
+  <!-- Main editorial title & tagline -->
+  <text x="96" y="232" fill="#141413" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Noto Sans TC', 'PingFang TC', sans-serif" font-size="68" font-weight="700" letter-spacing="2">持倉羅盤</text>
+  <rect x="96" y="262" width="52" height="3" fill="#b83218" />
+  <text x="96" y="334" fill="#141413" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Noto Sans TC', 'PingFang TC', sans-serif" font-size="38" font-weight="500">看懂配置，</text>
+  <text x="96" y="390" fill="#141413" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Noto Sans TC', 'PingFang TC', sans-serif" font-size="38" font-weight="500">讓每一步更有方向。</text>
+  <text x="96" y="452" fill="rgba(20,20,19,0.56)" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Noto Sans TC', 'PingFang TC', sans-serif" font-size="19" font-weight="400">本機優先投資組合儀表板 · 目標配置比較 · 整股再平衡 · JSON 備份</text>
+
+  <!-- Left footer tabular-nums ledger line -->
+  <text x="96" y="533" fill="#141413" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="500" letter-spacing="1.2" font-variant-numeric="tabular-nums">TW / TWO / US / JP  ·  TWD / USD / JPY  ·  100% BROWSER STORAGE</text>
+
+  <!-- Right panel header & vermilion seal -->
+  <text x="748" y="105" fill="rgba(20,20,19,0.56)" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.8">ALLOCATION DISCIPLINE</text>
+  <rect x="1072" y="88" width="28" height="28" fill="none" stroke="#b83218" stroke-width="1.5" />
+  <text x="1086" y="108" text-anchor="middle" fill="#b83218" font-family="Georgia, 'Noto Serif TC', 'Songti TC', serif" font-size="15" font-weight="700">盤</text>
+
+  <!-- Architectural geometric compass centerpiece -->
+  <g transform="translate(924 315)">
+    <line x1="-152" y1="0" x2="152" y2="0" stroke="rgba(20,20,19,0.14)" stroke-width="1" />
+    <line x1="0" y1="-152" x2="0" y2="152" stroke="rgba(20,20,19,0.14)" stroke-width="1" />
+    <circle cx="0" cy="0" r="126" fill="#ece8df" stroke="#141413" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="88" fill="none" stroke="rgba(20,20,19,0.14)" stroke-width="1" />
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#141413" stroke-width="1" />
+    <!-- Cardinal & ordinal ticks -->
+    <g stroke="#141413" stroke-width="1.5">
+      <line x1="0" y1="-126" x2="0" y2="-112" />
+      <line x1="0" y1="112" x2="0" y2="126" />
+      <line x1="-126" y1="0" x2="-112" y2="0" />
+      <line x1="112" y1="0" x2="126" y2="0" />
+    </g>
+    <g stroke="rgba(20,20,19,0.14)" stroke-width="1">
+      <line x1="82" y1="-82" x2="89" y2="-89" />
+      <line x1="-82" y1="-82" x2="-89" y2="-89" />
+      <line x1="82" y1="82" x2="89" y2="89" />
+      <line x1="-82" y1="82" x2="-89" y2="89" />
+    </g>
+    <!-- Compass needle -->
+    <polygon points="68,-83 10,8 -10,-8" fill="#b83218" />
+    <polygon points="-68,83 10,8 -10,-8" fill="#141413" />
+    <circle cx="0" cy="0" r="5" fill="#ece8df" stroke="#141413" stroke-width="1.5" />
+  </g>
+
+  <!-- Right footer tabular-nums readout -->
+  <text x="748" y="533" fill="rgba(20,20,19,0.56)" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" letter-spacing="1.2" font-variant-numeric="tabular-nums">DESK · LEDGER · VAULT</text>
+  <text x="1100" y="533" text-anchor="end" fill="#b83218" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.2" font-variant-numeric="tabular-nums">100.0%</text>
+</svg>
