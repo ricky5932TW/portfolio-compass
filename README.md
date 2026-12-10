@@ -1,4 +1,4 @@
-![持倉羅盤｜Portfolio Compass](./social-card.svg)
+![持倉羅盤｜Portfolio Compass — WebGL 長虹玻璃封面](./artifacts/ui-hero.png)
 
 # 持倉羅盤 | Portfolio Compass
 
