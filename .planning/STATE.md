@@ -3,12 +3,12 @@ gsd_state_version: "1.0"
 milestone: v1.1
 current_phase: 07
 current_phase_name: readme
-status: executing
-stopped_at: Completed 07-01-PLAN.md
-last_updated: "2026-12-10T07:34:19.466Z"
+status: verifying
+stopped_at: Completed 07-02-PLAN.md
+last_updated: "2026-12-10T07:38:29.697Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 07 execution started
-state_head: 37143775853bac4b50bdcee72c10ece584b0acb8
+state_head: a64df7f5b50dfffa133771d3968d582e21a8d3b0
 progress:
   total_phases: 2
   completed_phases: 3
@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-12-09)
 
 Phase: 07 (readme) — EXECUTING
 Plan: 2 of 2
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-12-10 — Phase 07 execution started
 
 ## Performance Metrics
@@ -57,6 +57,7 @@ Last activity: 2026-12-10 — Phase 07 execution started
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
 | Phase 07 P01 | 3min | 2 tasks | 4 files |
+| Phase 07 P02 | 4min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -69,6 +70,8 @@ Recent decisions affecting current work:
 - Rebalance actions strictly decoupled (blue buy / amber sell) from P&L colors
 - Initialized in brownfield v1.1 milestone with YOLO mode, Standard granularity, Inherit model profile
 - [Phase 07]: Dual root + public/ byte-identical SVG placement keeps README banner links and Vite dist/ assets in sync
+- [Phase 07]: Recaptured Demo-mode DESK screenshots (1440x900, 390x844) via Edge headless CDP on fresh profile with zero added dependencies
+- [Phase 07]: Rewrote README.md with Cotton social-card banner and two-mode quote docs while preserving all legacy promo files on disk
 
 ### Pending Todos
 
@@ -93,8 +96,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-10T07:34:19.359Z
-Stopped at: Completed 07-01-PLAN.md
+Last session: 2026-12-10T07:38:29.599Z
+Stopped at: Completed 07-02-PLAN.md
 Resume file: None
 
 ## Operator Next Steps
