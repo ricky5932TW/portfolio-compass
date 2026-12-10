@@ -15,7 +15,7 @@
 - [ ] Phase 4: Brand Social Assets & Responsive Verification — deferred (BRAND-01 partial, BRAND-02 unsatisfied)
 - [x] Phase 5: Swing-Trader UX and Decision-First Workflow (3/3 plans) — completed 2026-12-10
 - [x] Phase 6: 使用投資決策平台簡化介面與後端接口 (3/3 plans) — completed 2026-12-10
-- [ ] Phase 7: README — pending, goal unplanned
+- [x] Phase 7: README (2/2 plans) — completed 2026-12-10
 
 Full phase details archived to `.planning/milestones/v1.1-ROADMAP.md`; requirements archived to `.planning/milestones/v1.1-REQUIREMENTS.md`; audit at `.planning/milestones/v1.1-MILESTONE-AUDIT.md`.
 
