@@ -4,13 +4,13 @@ milestone: v1.1
 current_phase: 5
 current_phase_name: Swing-Trader UX and Decision-First Workflow
 status: complete
-stopped_at: Phase 05 verified and complete
-last_updated: "2026-12-10T11:17:00+08:00"
+stopped_at: Phase 6 context gathered
+last_updated: "2026-12-10T05:20:20.425Z"
 last_activity: 2026-12-10
-last_activity_desc: Completed quick task 20261210-remove-template-copy: Remove leftover template copy
-state_head: 6528fe4f5caf6ed598b54e11be74406f63df05d3
+last_activity_desc: "Completed quick task 20261210-remove-template-copy: Remove leftover template copy"
+state_head: 53454b6c4cb6c0ab36ce00942a37f6f6f1c8e8f5
 progress:
-  total_phases: 5
+  total_phases: 6
   completed_phases: 2
   total_plans: 6
   completed_plans: 6
@@ -51,6 +51,7 @@ Progress: [███░░░░░░░] 25%
 | 3. Unified Neo-Fintech Theme & P&L Color Mode | 0 | - | - |
 | 4. Brand Social Assets & Responsive Verification | 0 | - | - |
 | 5. Swing-Trader UX and Decision-First Workflow | 3 | 3 | - |
+| 6. 使用投資決策平台簡化介面與後端接口 | 0 | - | - |
 | 01 | 3 | - | - |
 
 ## Accumulated Context
@@ -71,6 +72,7 @@ None yet.
 ### Roadmap Evolution
 
 - Phase 5 added: Swing-Trader UX and Decision-First Workflow
+- Phase 6 added: 使用投資決策平台簡化介面與後端接口 (promoted from backlog 999.1)
 
 ### Blockers/Concerns
 
@@ -84,6 +86,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-10T11:17:00+08:00
-Stopped at: Phase 05 verified and complete
-Resume file: .planning/phases/05-swing-trader-ux-and-decision-first-workflow/05-VERIFICATION.md
+Last session: 2026-12-10T05:20:20.113Z
+Stopped at: Phase 6 context gathered
+Resume file: .planning/phases/06-simplify-ui-backend-via-investment-platform/06-CONTEXT.md
