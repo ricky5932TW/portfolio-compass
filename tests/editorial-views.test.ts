@@ -82,7 +82,7 @@ describe('ATELIER KŌ × Swing-Trader Decision-First UX contract', () => {
         onTogglePnlMode: noop,
       }),
     );
-    expect(cottonHtml).toContain('STOCK: COTTON');
+    expect(cottonHtml).toContain('FOLIO: COTTON');
     expect(cottonHtml).toContain('DESK');
     expect(cottonHtml).toContain('LEDGER');
     expect(cottonHtml).toContain('VAULT');
@@ -102,7 +102,7 @@ describe('ATELIER KŌ × Swing-Trader Decision-First UX contract', () => {
         onTogglePnlMode: noop,
       }),
     );
-    expect(sumiDemoHtml).toContain('STOCK: SUMI');
+    expect(sumiDemoHtml).toContain('FOLIO: SUMI');
     expect(sumiDemoHtml).toContain('DEMO');
     expect(sumiDemoHtml).toContain('P&amp;L: INTL');
 

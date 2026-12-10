@@ -89,6 +89,11 @@ export function VaultView({
   // Inline clear confirmation (no window.confirm)
   const [confirmClear, setConfirmClear] = useState(false);
   const importInputRef = useRef<HTMLInputElement | null>(null);
+  const symbolInputRef = useRef('');
+
+  useEffect(() => {
+    symbolInputRef.current = symbolInput;
+  }, [symbolInput]);
 
   useEffect(() => {
     if (fx) {
@@ -142,10 +147,13 @@ export function VaultView({
 
   const handleResolveSymbol = async () => {
     if (mode === 'demo' || !symbolInput.trim() || !onResolveSymbol || resolvingSymbol) return;
+    const requested = symbolInput.trim();
     setResolvingSymbol(true);
     setResolveError(null);
     try {
-      const res = await onResolveSymbol(symbolInput.trim(), 'AUTO');
+      const res = await onResolveSymbol(requested, 'AUTO');
+      // Discard stale completions: the user edited the symbol mid-flight.
+      if (symbolInputRef.current.trim().toUpperCase() !== requested.toUpperCase()) return;
       if (res.ok) {
         setMarketInput(res.instrument.market);
         setSymbolInput(res.instrument.symbol);
