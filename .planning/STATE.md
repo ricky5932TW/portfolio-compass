@@ -1,19 +1,19 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.1
-current_phase: 2
-current_phase_name: Empty-State Onboarding & Preset Templates
-status: planning
-stopped_at: Phase 5 context gathered
-last_updated: "2026-12-09T15:23:07.524Z"
-last_activity: 2026-12-09
-last_activity_desc: Phase 01 complete, transitioned to Phase 2
-state_head: 2a05a4e202aa6c64f7fd4662a4a5415b9261fcad
+current_phase: 5
+current_phase_name: Swing-Trader UX and Decision-First Workflow
+status: complete
+stopped_at: Phase 05 verified and complete
+last_updated: "2026-12-10T11:17:00+08:00"
+last_activity: 2026-12-10
+last_activity_desc: Completed quick task 20261210-remove-template-copy: Remove leftover template copy
+state_head: 6528fe4f5caf6ed598b54e11be74406f63df05d3
 progress:
   total_phases: 5
-  completed_phases: 1
-  total_plans: 3
-  completed_plans: 3
+  completed_phases: 2
+  total_plans: 6
+  completed_plans: 6
 milestone_name: Polish & Usability
 ---
 
@@ -24,14 +24,14 @@ milestone_name: Polish & Usability
 See: .planning/PROJECT.md (updated 2026-12-09)
 
 **Core value:** Give disciplined investors clear, emotion-free, local-first portfolio allocation visibility and actionable whole-share rebalancing guidance without ever uploading financial data to a server.
-**Current focus:** Phase 01 — Manual FX Rate Management
+**Current focus:** Phase 05 — Swing-Trader UX and Decision-First Workflow (Complete)
 
 ## Current Position
 
-Phase: 2 — Empty-State Onboarding & Preset Templates
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-12-09 — Phase 01 complete, transitioned to Phase 2
+Phase: 5 — Swing-Trader UX and Decision-First Workflow
+Plan: 05-01, 05-02, 05-03 complete
+Status: Verified (40/40 tests passing, build passing)
+Last activity: 2026-12-10 — Completed quick task 20261210-remove-template-copy: Remove leftover template copy
 
 Progress: [███░░░░░░░] 25%
 
@@ -50,6 +50,7 @@ Progress: [███░░░░░░░] 25%
 | 2. Empty-State Onboarding & Preset Templates | 0 | - | - |
 | 3. Unified Neo-Fintech Theme & P&L Color Mode | 0 | - | - |
 | 4. Brand Social Assets & Responsive Verification | 0 | - | - |
+| 5. Swing-Trader UX and Decision-First Workflow | 3 | 3 | - |
 | 01 | 3 | - | - |
 
 ## Accumulated Context
@@ -75,8 +76,14 @@ None yet.
 
 - New local users currently have no UI to enter `USD/TWD` or `JPY/TWD` FX rates (`snapshot.fx`), blocking full TWD valuation for foreign assets (addressed in Phase 1).
 
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 20261210 | Remove leftover template copy across views | 2026-12-10 | bb6afe9 | [20261210-remove-template-copy](./quick/20261210-remove-template-copy/) |
+
 ## Session Continuity
 
-Last session: 2026-12-09T15:23:07.399Z
-Stopped at: Phase 5 context gathered
-Resume file: .planning/phases/05-swing-trader-ux-and-decision-first-workflow/05-CONTEXT.md
+Last session: 2026-12-10T11:17:00+08:00
+Stopped at: Phase 05 verified and complete
+Resume file: .planning/phases/05-swing-trader-ux-and-decision-first-workflow/05-VERIFICATION.md
