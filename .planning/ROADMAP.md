@@ -95,8 +95,10 @@ Plans:
 
 **Goal:** 提醒使用投資決策平台去簡化介面與後端接口
 **Depends on:** Phase 5
-**Requirements:** TBD
-**Plans:** 0 plans
+**Requirements:** D-01 through D-10 (06-CONTEXT.md)
+**Plans:** 3 plans
 
 Plans:
-- [ ] TBD
+- [ ] [06-01-PLAN.md](.planning/phases/06-simplify-ui-backend-via-investment-platform/06-01-PLAN.md) — Wave 1: Port stateless local Python quote/FX/resolve server (`scripts/quote_server.py`), add `quote-server` script, and offline `unittest` suite (`tests/test_quote_server.py`)
+- [ ] [06-02-PLAN.md](.planning/phases/06-simplify-ui-backend-via-investment-platform/06-02-PLAN.md) — Wave 2: Typed quote API client (`src/lib/quoteApi.ts`), `useQuoteSync` 10-min auto-refresh + Visibility API hook (`src/lib/useQuoteSync.ts`), `App.tsx` wiring, and `tests/quote-api.test.ts`
+- [ ] [06-03-PLAN.md](.planning/phases/06-simplify-ui-backend-via-investment-platform/06-03-PLAN.md) — Wave 3: Online UI simplification for `DeskView`, `VaultView`, and `PositionDrawer` with Cotton/Sumi override disclosures, symbol auto-resolution, extended SSR tests, and full regression gate
