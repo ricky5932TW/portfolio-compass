@@ -1,14 +1,14 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.1
-current_phase: 7
+current_phase: 07
 current_phase_name: readme
-status: Awaiting next milestone
-stopped_at: Phase 7 context gathered
-last_updated: "2026-12-10T07:25:50.801Z"
+status: executing
+stopped_at: Completed 07-01-PLAN.md
+last_updated: "2026-12-10T07:34:19.466Z"
 last_activity: 2026-12-10
-last_activity_desc: Milestone v1.1 completed and archived
-state_head: eb5b611758c275155de3ee6c27e977f68a235224
+last_activity_desc: Phase 07 execution started
+state_head: 37143775853bac4b50bdcee72c10ece584b0acb8
 progress:
   total_phases: 2
   completed_phases: 3
@@ -24,14 +24,14 @@ milestone_name: Polish & Usability
 See: .planning/PROJECT.md (updated 2026-12-09)
 
 **Core value:** Give disciplined investors clear, emotion-free, local-first portfolio allocation visibility and actionable whole-share rebalancing guidance without ever uploading financial data to a server.
-**Current focus:** Phase 06 — 使用投資決策平台簡化介面與後端接口
+**Current focus:** Phase 07 — readme
 
 ## Current Position
 
-Phase: 7 (readme) — READY TO EXECUTE
-Plan: —
-Status: Awaiting next milestone
-Last activity: 2026-12-10 — Milestone v1.1 completed and archived
+Phase: 07 (readme) — EXECUTING
+Plan: 2 of 2
+Status: Ready to execute
+Last activity: 2026-12-10 — Phase 07 execution started
 
 ## Performance Metrics
 
@@ -52,6 +52,11 @@ Last activity: 2026-12-10 — Milestone v1.1 completed and archived
 | 6. 使用投資決策平台簡化介面與後端接口 | 0 | - | - |
 | 01 | 3 | - | - |
 | 06 | 3 | - | - |
+**Per-Plan Metrics:**
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 07 P01 | 3min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -63,6 +68,7 @@ Recent decisions affecting current work:
 - Local-first static architecture (`localStorage` + JSON backup) — no backend or cloud sync
 - Rebalance actions strictly decoupled (blue buy / amber sell) from P&L colors
 - Initialized in brownfield v1.1 milestone with YOLO mode, Standard granularity, Inherit model profile
+- [Phase 07]: Dual root + public/ byte-identical SVG placement keeps README banner links and Vite dist/ assets in sync
 
 ### Pending Todos
 
@@ -87,9 +93,9 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-10T07:18:37.621Z
-Stopped at: Phase 7 context gathered
-Resume file: .planning/phases/07-readme/07-CONTEXT.md
+Last session: 2026-12-10T07:34:19.359Z
+Stopped at: Completed 07-01-PLAN.md
+Resume file: None
 
 ## Operator Next Steps
 
