@@ -10,10 +10,12 @@ Milestone v1.1 closes the highest-impact local-first usability gaps on top of th
 - Integer phases (1, 2, 3, 4): Planned milestone work
 - Decimal phases (e.g., 2.1): Urgent insertions (marked with INSERTED)
 
-- [ ] **Phase 1: Manual FX Rate Management** — Local UI, persistence, JSON backup round-trip, and stale-rate warnings for USD/TWD and JPY/TWD
+- [x] **Phase 1: Manual FX Rate Management** — Local UI, persistence, JSON backup round-trip, and stale-rate warnings for USD/TWD and JPY/TWD (completed 2026-12-09)
 - [ ] **Phase 2: Empty-State Onboarding & Preset Templates** — Compass empty-state visual and 3 one-click starter portfolio templates
 - [ ] **Phase 3: Unified Neo-Fintech Theme & P&L Color Mode** — Unified CSS design tokens, `tabular-nums` alignment, and persisted TW/International P&L toggle
 - [ ] **Phase 4: Brand Social Assets & Responsive Verification** — 1200x630 OpenGraph SVG asset wired in `index.html` and multi-viewport + test/build verification
+- [x] **Phase 5: Swing-Trader UX and Decision-First Workflow** — Decision-first `DESK`, `LEDGER`, `VAULT`, slide-over `PositionDrawer`, Buy/Sell trade logger, batch quotes, and persisted TW/INTL P&L toggle (completed 2026-12-10)
+- [ ] **Phase 6: 使用投資決策平台簡化介面與後端接口** — 提醒使用投資決策平台去簡化介面與後端接口
 
 ## Phase Details
 
@@ -70,18 +72,31 @@ Milestone v1.1 closes the highest-impact local-first usability gaps on top of th
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Manual FX Rate Management | 0/0 | Not started | - |
+| 1. Manual FX Rate Management | 3/3 | Complete    | 2026-12-09 |
 | 2. Empty-State Onboarding & Preset Templates | 0/0 | Not started | - |
 | 3. Unified Neo-Fintech Theme & P&L Color Mode | 0/0 | Not started | - |
 | 4. Brand Social Assets & Responsive Verification | 0/0 | Not started | - |
+| 5. Swing-Trader UX and Decision-First Workflow | 3/3 | Complete | 2026-12-10 |
+| 6. 使用投資決策平台簡化介面與後端接口 | 0/0 | Not started | - |
 
-## Backlog
+### Phase 5: Swing-Trader UX and Decision-First Workflow
 
-### Phase 999.1: 使用投資決策平台簡化介面與後端接口 (BACKLOG)
+**Goal:** Transform Portfolio Compass inner pages into a calm, decision-first swing-trader workflow (DESK 4-column decision table + 4-cell KPI strip, LEDGER rebalance & Taipei snapshots, VAULT cash/FX/backup, right slide-over PositionDrawer with Buy/Sell trade logger, batch quote updates, and persisted TW/INTL P&L color mode) while preserving the WebGL HeroCover, 670ms OpticalCurtain, Cotton/Sumi paper-stock aesthetic, and 100% local-first Instrument schema compatibility.
+**Requirements**: D-01 through D-16 (05-CONTEXT.md)
+**Depends on:** Phase 4
+**Plans:** 3 plans
+
+Plans:
+- [x] [05-01-PLAN.md](.planning/phases/05-swing-trader-ux-and-decision-first-workflow/05-01-PLAN.md) — Wave 1: Pure swing-trader domain engine (`src/lib/desk.ts`), P&L color tokens & decision table CSS, 3-route `TopNav`, `DeskView`, and `App.tsx` tracer slice
+- [x] [05-02-PLAN.md](.planning/phases/05-swing-trader-ux-and-decision-first-workflow/05-02-PLAN.md) — Wave 2: Right slide-over `PositionDrawer` (quick quote, Buy/Sell trade logger, full edit), `BatchQuotePanel`, `LEDGER` / `VAULT` wiring, and cleanup of obsolete gallery views
+- [x] [05-03-PLAN.md](.planning/phases/05-swing-trader-ux-and-decision-first-workflow/05-03-PLAN.md) — Wave 3: Pure domain unit tests (`tests/desk.test.ts`), updated SSR contract tests (`tests/editorial-views.test.ts`), and full build/regression gate
+
+### Phase 6: 使用投資決策平台簡化介面與後端接口
 
 **Goal:** 提醒使用投資決策平台去簡化介面與後端接口
+**Depends on:** Phase 5
 **Requirements:** TBD
 **Plans:** 0 plans
 
 Plans:
-- [ ] TBD (promote with /gsd-review-backlog when ready)
+- [ ] TBD
