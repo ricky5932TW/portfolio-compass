@@ -24,6 +24,24 @@ export interface DeskViewProps {
   onOpenVaultFx: () => void;
   onOpenVault: () => void;
   onSwitchToLocal: () => void;
+  quoteServiceOnline?: boolean;
+  isRefreshingQuotes?: boolean;
+  lastQuoteSyncAt?: string | null;
+  quoteRateLimited?: boolean;
+  onRefreshQuotes?: () => void;
+}
+
+/** Always Asia/Taipei HH:MM (truncating, never browser-local); '' when invalid. */
+export function formatSyncTime(iso?: string | null): string {
+  if (!iso) return '';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  return date.toLocaleTimeString('zh-TW', {
+    timeZone: 'Asia/Taipei',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
 }
 
 const MARKET_FILTERS: DeskMarketFilter[] = ['ALL', 'TW', 'US', 'JP'];
@@ -49,7 +67,14 @@ export function DeskView({
   onOpenVaultFx,
   onOpenVault,
   onSwitchToLocal,
+  quoteServiceOnline = false,
+  isRefreshingQuotes = false,
+  lastQuoteSyncAt = null,
+  quoteRateLimited = false,
+  onRefreshQuotes,
 }: DeskViewProps) {
+  const isLiveLocal = Boolean(quoteServiceOnline && mode === 'real');
+  const syncTime = formatSyncTime(lastQuoteSyncAt);
   const [marketFilter, setMarketFilter] = useState<DeskMarketFilter>('ALL');
   const [actionableOnly, setActionableOnly] = useState<boolean>(false);
 
@@ -65,14 +90,18 @@ export function DeskView({
         ? 'FX STALE'
         : 'ALL FRESH (≤3D)';
   const freshnessSub =
-    kpis.staleQuoteCount > 0
-      ? 'UPDATE BATCH QUOTES →'
-      : kpis.fxStale
-        ? 'UPDATE VAULT FX →'
-        : 'QUOTES & FX CURRENT';
+    isLiveLocal && onRefreshQuotes && hasStaleData
+      ? 'CLICK TO REFRESH LIVE →'
+      : kpis.staleQuoteCount > 0
+        ? 'UPDATE BATCH QUOTES →'
+        : kpis.fxStale
+          ? 'UPDATE VAULT FX →'
+          : 'QUOTES & FX CURRENT';
 
   const handleFreshnessClick = () => {
-    if (kpis.staleQuoteCount > 0) {
+    if (isLiveLocal && onRefreshQuotes) {
+      onRefreshQuotes();
+    } else if (kpis.staleQuoteCount > 0) {
       onOpenBatchQuotes();
     } else {
       onOpenVaultFx();
@@ -165,9 +194,35 @@ export function DeskView({
         >
           ACTIONABLE ONLY
         </button>
-        <button type="button" className="batch-btn" onClick={onOpenBatchQuotes}>
-          BATCH QUOTES
-        </button>
+        {isLiveLocal ? (
+          <div className="desk-quote-controls">
+            <span className={`quote-status-pill ${quoteRateLimited ? 'is-warn' : 'is-online'}`}>
+              {`${quoteRateLimited ? '429 RATE LIMITED · CACHE' : 'LIVE · 10M AUTO'}${syncTime ? ` · ${syncTime}` : ''}`}
+            </span>
+            <button type="button" className="primary-btn" disabled={isRefreshingQuotes} onClick={onRefreshQuotes}>
+              {isRefreshingQuotes ? '更新中...' : '一鍵更新'}
+            </button>
+            <button type="button" className="secondary-btn" onClick={onOpenBatchQuotes}>
+              手動覆寫
+            </button>
+          </div>
+        ) : (
+          <>
+            <button type="button" className="batch-btn" onClick={onOpenBatchQuotes}>
+              BATCH QUOTES
+            </button>
+            {mode === 'real' && (
+              <>
+                <span className="quote-status-pill is-offline">OFFLINE · LOCAL CACHE</span>
+                {onRefreshQuotes && (
+                  <button type="button" className="secondary-btn" disabled={isRefreshingQuotes} onClick={onRefreshQuotes}>
+                    重試連線
+                  </button>
+                )}
+              </>
+            )}
+          </>
+        )}
       </div>
 
       {valuation.holdings.length === 0 ? (
