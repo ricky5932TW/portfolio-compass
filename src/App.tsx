@@ -23,6 +23,7 @@ import {
   type DailySnapshot,
 } from './lib/history';
 import { useQuoteSync } from './lib/useQuoteSync';
+import { resolvePortfolioSymbol, type QuoteResolveResult } from './lib/quoteApi';
 import {
 
   DEFAULT_MARKET_MINIMUM_SHARES,
@@ -32,6 +33,7 @@ import {
   validatePortfolioDocument,
   type FxRates,
   type Instrument,
+  type Market,
   type MarketMinimumShares,
   type MarketSnapshot,
   type PortfolioDocument,
@@ -224,8 +226,9 @@ export default function App() {
   }, []);
 
   // Optional local quote service: silent mount probe + 10-min auto-refresh in
-  // LOCAL mode only (06-03 destructures the returned status for the views).
-  useQuoteSync({ mode, holdings: realDoc.holdings, setRealSnapshot, showToast });
+  // LOCAL mode only; views receive the status/handlers below.
+  const { quoteServiceOnline, isRefreshingQuotes, lastQuoteSyncAt, quoteRateLimited, refreshLiveQuotes } =
+    useQuoteSync({ mode, holdings: realDoc.holdings, setRealSnapshot, showToast });
 
   // Paper stock persistence & DOM synchronization
   useEffect(() => {
@@ -440,6 +443,61 @@ export default function App() {
       return null;
     },
     [mode, realDoc, showToast],
+  );
+
+  const handleRefreshQuotes = useCallback(() => {
+    void refreshLiveQuotes({ silent: false });
+  }, [refreshLiveQuotes]);
+
+  const handleClearManualFx = useCallback(() => {
+    if (mode === 'demo') return;
+    setManualFx(null);
+    showToast('LIVE FX RESTORED');
+  }, [mode, showToast]);
+
+  const handleClearManualQuote = useCallback(
+    (index: number, expectedMarket: Market, expectedSymbol: string) => {
+      if (mode === 'demo') return;
+      const target = realDoc.holdings[index];
+      if (
+        !target ||
+        !target.manualPriceOverride ||
+        quoteKey(target.market, target.symbol) !== quoteKey(expectedMarket, expectedSymbol)
+      ) {
+        showToast('POSITION CHANGED · LIVE QUOTE NOT CLEARED');
+        return;
+      }
+      setRealDoc((prev) => {
+        const current = prev.holdings[index];
+        if (
+          !current ||
+          !current.manualPriceOverride ||
+          quoteKey(current.market, current.symbol) !== quoteKey(expectedMarket, expectedSymbol)
+        ) {
+          return prev;
+        }
+        const holdings = prev.holdings.map((h, i) => {
+          if (i !== index) return h;
+          const copy = { ...h };
+          delete copy.manualPriceOverride;
+          return copy;
+        });
+        return { ...prev, holdings };
+      });
+      showToast(`LIVE QUOTE RESTORED // ${target.symbol}`);
+    },
+    [mode, realDoc.holdings, showToast],
+  );
+
+  // App layer is the authoritative demo guard for symbol resolution; the 403
+  // below is unreachable by design via VaultView (which guards first and
+  // requires real mode) and is retained as a type-completeness backstop.
+  const handleResolveSymbol = useCallback(
+    async (symbol: string, market: Market | 'AUTO' = 'AUTO'): Promise<QuoteResolveResult> => {
+      if (mode === 'demo') return { ok: false, status: 403, error: '示範模式下無法解析標的。', rateLimited: false };
+      return resolvePortfolioSymbol(symbol, market);
+    },
+    [mode],
   );
 
   const handleUpdateHolding = useCallback(
@@ -704,6 +762,11 @@ export default function App() {
           onOpenVaultFx={handleOpenVaultFx}
           onOpenVault={() => navigate('vault')}
           onSwitchToLocal={() => handleToggleMode('real')}
+          quoteServiceOnline={quoteServiceOnline}
+          isRefreshingQuotes={isRefreshingQuotes}
+          lastQuoteSyncAt={lastQuoteSyncAt}
+          quoteRateLimited={quoteRateLimited}
+          onRefreshQuotes={handleRefreshQuotes}
         />
       </section>
       <section
@@ -739,6 +802,13 @@ export default function App() {
           onExportJson={handleExportJson}
           onImportJson={(file) => void handleImportJson(file)}
           onClearLocalData={handleClearLocalData}
+          quoteServiceOnline={quoteServiceOnline}
+          isRefreshingQuotes={isRefreshingQuotes}
+          lastQuoteSyncAt={lastQuoteSyncAt}
+          hasManualFxOverride={Boolean(manualFx)}
+          onRefreshQuotes={handleRefreshQuotes}
+          onClearManualFx={handleClearManualFx}
+          onResolveSymbol={handleResolveSymbol}
         />
       </section>
       <PositionDrawer
@@ -755,6 +825,8 @@ export default function App() {
         onExecuteTrade={handleExecuteTrade}
         onUpdateHolding={handleUpdateHolding}
         onDeleteHolding={handleDeleteHolding}
+        quoteServiceOnline={quoteServiceOnline}
+        onClearManualQuote={handleClearManualQuote}
       />
       <BatchQuotePanel
         isOpen={batchQuotesOpen}

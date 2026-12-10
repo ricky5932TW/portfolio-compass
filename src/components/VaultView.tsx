@@ -6,7 +6,9 @@ import {
   type Instrument,
   type Market,
   type PortfolioDocument,
+  type Quote,
 } from '../lib/portfolio';
+import type { QuoteResolveResult, ResolvedInstrument } from '../lib/quoteApi';
 
 export function isFxStale(asOf?: string, nowMs = Date.now()): boolean {
   return isDateStale(asOf, nowMs);
@@ -18,7 +20,14 @@ export interface VaultViewProps {
   fx: FxRates | null;
   defaultAsOf: string;
   onSaveManualFx: (usdTwd: number, jpyTwd: number, asOf: string) => string | null;
-  onAddHolding: (instrument: Instrument) => string | null;
+  onAddHolding: (instrument: Instrument, initialQuote?: Quote) => string | null;
+  quoteServiceOnline?: boolean;
+  isRefreshingQuotes?: boolean;
+  lastQuoteSyncAt?: string | null;
+  hasManualFxOverride?: boolean;
+  onRefreshQuotes?: () => void;
+  onClearManualFx?: () => void;
+  onResolveSymbol?: (symbol: string, market?: Market | 'AUTO') => Promise<QuoteResolveResult>;
   onSaveCash: (cash: PortfolioDocument['cash'], targetCashWeightPct: number) => string | null;
   onToggleMode: (nextMode: 'real' | 'demo') => void;
   onExportJson: () => void;
@@ -38,7 +47,14 @@ export function VaultView({
   onExportJson,
   onImportJson,
   onClearLocalData,
+  quoteServiceOnline = false,
+  isRefreshingQuotes = false,
+  hasManualFxOverride = false,
+  onRefreshQuotes,
+  onClearManualFx,
+  onResolveSymbol,
 }: VaultViewProps) {
+  const isLiveLocal = Boolean(quoteServiceOnline && mode === 'real');
   // Manual FX draft state
   const [usdRateInput, setUsdRateInput] = useState(fx ? String(fx.rates.USD) : '32.2');
   const [jpyRateInput, setJpyRateInput] = useState(fx ? String(fx.rates.JPY) : '0.218');
@@ -63,6 +79,13 @@ export function VaultView({
   const [cashTargetInput, setCashTargetInput] = useState(String(doc.targetCashWeightPct ?? 0));
   const [cashError, setCashError] = useState<string | null>(null);
 
+  // Phase 6 online simplification state
+  const [fxOverrideOpen, setFxOverrideOpen] = useState(false);
+  const [manualPriceOpen, setManualPriceOpen] = useState(false);
+  const [resolvingSymbol, setResolvingSymbol] = useState(false);
+  const [resolvedInfo, setResolvedInfo] = useState<ResolvedInstrument | null>(null);
+  const [resolveError, setResolveError] = useState<string | null>(null);
+
   // Inline clear confirmation (no window.confirm)
   const [confirmClear, setConfirmClear] = useState(false);
   const importInputRef = useRef<HTMLInputElement | null>(null);
@@ -83,7 +106,12 @@ export function VaultView({
   }, [doc.cash.TWD, doc.cash.USD, doc.cash.JPY, doc.targetCashWeightPct]);
 
   const fxStale = isFxStale(fx?.asOf);
-  const fxSourceLabel = fx?.source && fx.source !== 'MANUAL FX' ? `MANUAL FX · ${fx.source}` : 'MANUAL FX';
+  const fxSourceLabel =
+    isLiveLocal && !hasManualFxOverride
+      ? (fx?.source ?? '')
+      : fx?.source && fx.source !== 'MANUAL FX'
+        ? `MANUAL FX · ${fx.source}`
+        : 'MANUAL FX';
 
   const handleFxSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -103,6 +131,34 @@ export function VaultView({
     }
     const err = onSaveManualFx(usd, jpy, fxAsOfInput.trim());
     setFxError(err);
+  };
+
+  const handleSymbolChange = (value: string) => {
+    setSymbolInput(value);
+    if (resolvedInfo && value.trim().toUpperCase() !== resolvedInfo.symbol.trim().toUpperCase()) {
+      setResolvedInfo(null);
+    }
+  };
+
+  const handleResolveSymbol = async () => {
+    if (mode === 'demo' || !symbolInput.trim() || !onResolveSymbol || resolvingSymbol) return;
+    setResolvingSymbol(true);
+    setResolveError(null);
+    try {
+      const res = await onResolveSymbol(symbolInput.trim(), 'AUTO');
+      if (res.ok) {
+        setMarketInput(res.instrument.market);
+        setSymbolInput(res.instrument.symbol);
+        setNameInput(res.instrument.name);
+        setResolvedInfo(res.instrument);
+        setResolveError(null);
+      } else {
+        setResolvedInfo(null);
+        setResolveError(res.error);
+      }
+    } finally {
+      setResolvingSymbol(false);
+    }
   };
 
   const handleHoldingSubmit = (e: FormEvent) => {
@@ -135,6 +191,7 @@ export function VaultView({
     }
 
     let manualPriceOverride: Instrument['manualPriceOverride'];
+    let initialQuote: Quote | undefined;
     if (manualPriceInput.trim() !== '') {
       const q = createManualQuote(marketInput, symbol, Number(manualPriceInput), defaultAsOf);
       if (!q) {
@@ -142,6 +199,19 @@ export function VaultView({
         return;
       }
       manualPriceOverride = q;
+    } else if (
+      resolvedInfo &&
+      resolvedInfo.market === marketInput &&
+      resolvedInfo.symbol.trim().toUpperCase() === symbol
+    ) {
+      initialQuote = {
+        market: resolvedInfo.market,
+        symbol: resolvedInfo.symbol,
+        currency: resolvedInfo.currency,
+        price: resolvedInfo.price,
+        asOf: resolvedInfo.asOf,
+        source: resolvedInfo.source,
+      };
     }
 
     const longTermTargetPrice = Number(longTermTargetPriceInput);
@@ -156,12 +226,15 @@ export function VaultView({
       ...(longTermTargetPrice > 0 && Number.isFinite(longTermTargetPrice) ? { longTermTargetPrice } : {}),
     };
 
-    const err = onAddHolding(instrument);
+    const err = initialQuote ? onAddHolding(instrument, initialQuote) : onAddHolding(instrument);
     if (err) {
       setHoldingError(err);
       return;
     }
     setHoldingError(null);
+    setResolvedInfo(null);
+    setResolveError(null);
+    setManualPriceOpen(false);
     setSymbolInput('');
     setNameInput('');
     setQtyInput('');
@@ -251,6 +324,40 @@ export function VaultView({
                   {fxStale && <span className="stale-badge">STALE &gt; 3 DAYS</span>}
                 </div>
               </div>
+              {isLiveLocal && (
+                <>
+                  <div className="fx-readonly-grid">
+                    <div className="spec-cell"><span>USD / TWD</span><strong>{fx ? fx.rates.USD : '--'}</strong></div>
+                    <div className="spec-cell"><span>JPY / TWD</span><strong>{fx ? fx.rates.JPY : '--'}</strong></div>
+                    <div className="spec-cell"><span>AS OF</span><strong>{fx?.asOf ?? '--'}</strong></div>
+                    <div className="spec-cell"><span>SOURCE</span><strong>{fxSourceLabel}</strong></div>
+                  </div>
+                  <div className="vault-actions">
+                    <button type="button" className="primary-btn" disabled={isRefreshingQuotes} onClick={onRefreshQuotes}>
+                      <span>{isRefreshingQuotes ? '更新中...' : '一鍵更新'}</span>
+                    </button>
+                  </div>
+                  {hasManualFxOverride && (
+                    <div className="override-active-bar">
+                      <span>手動覆寫中</span>
+                      <button type="button" className="secondary-btn" onClick={onClearManualFx}>
+                        恢復即時匯率
+                      </button>
+                    </div>
+                  )}
+                  <div className="override-disclosure">
+                    <button
+                      type="button"
+                      className="override-toggle-btn"
+                      aria-expanded={fxOverrideOpen}
+                      onClick={() => setFxOverrideOpen((v) => !v)}
+                    >
+                      手動覆寫匯率
+                    </button>
+                  </div>
+                </>
+              )}
+              {(!isLiveLocal || fxOverrideOpen) && (
               <form className="vault-form" onSubmit={handleFxSubmit}>
                 <div className="vault-form-row">
                   <div className="vault-field">
@@ -302,6 +409,7 @@ export function VaultView({
                   </button>
                 </div>
               </form>
+              )}
             </section>
 
             {/* Panel 2: Add Holding */}
@@ -311,6 +419,42 @@ export function VaultView({
                 <span className="micro-caption">{`${doc.holdings.length} ACTIVE`}</span>
               </div>
               <form className="vault-form" onSubmit={handleHoldingSubmit}>
+                {isLiveLocal && onResolveSymbol && (
+                  <>
+                    <div className="resolve-row">
+                      <div className="vault-field">
+                        <label htmlFor="add-symbol">SYMBOL</label>
+                        <input
+                          id="add-symbol"
+                          className="vault-input"
+                          type="text"
+                          placeholder="2330 / AAPL / 7203"
+                          disabled={mode === 'demo'}
+                          value={symbolInput}
+                          onChange={(e) => handleSymbolChange(e.target.value)}
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        className="secondary-btn"
+                        disabled={resolvingSymbol}
+                        onClick={() => void handleResolveSymbol()}
+                      >
+                        自動解析
+                      </button>
+                    </div>
+                    {resolvedInfo && (
+                      <div className="resolved-preview">
+                        {`即時現價：${resolvedInfo.price} ${resolvedInfo.currency} · ${resolvedInfo.yahooSymbol} (${resolvedInfo.asOf})`}
+                      </div>
+                    )}
+                    {resolveError && (
+                      <p className="meta-eyebrow" role="alert">
+                        {resolveError}
+                      </p>
+                    )}
+                  </>
+                )}
                 <div className="vault-form-row">
                   <div className="vault-field">
                     <label htmlFor="add-market">MARKET</label>
@@ -327,6 +471,7 @@ export function VaultView({
                       <option value="JP">JP (日股)</option>
                     </select>
                   </div>
+                  {!(isLiveLocal && onResolveSymbol) && (
                   <div className="vault-field">
                     <label htmlFor="add-symbol">SYMBOL</label>
                     <input
@@ -336,9 +481,10 @@ export function VaultView({
                       placeholder="2330 / AAPL / 7203"
                       disabled={mode === 'demo'}
                       value={symbolInput}
-                      onChange={(e) => setSymbolInput(e.target.value)}
+                      onChange={(e) => handleSymbolChange(e.target.value)}
                     />
                   </div>
+                  )}
                   <div className="vault-field">
                     <label htmlFor="add-name">NAME</label>
                     <input
@@ -399,18 +545,32 @@ export function VaultView({
                 </div>
                 <div className="vault-form-row two-col">
                   <div className="vault-field">
-                    <label htmlFor="add-manual-price">MANUAL PRICE (OPTIONAL)</label>
-                    <input
-                      id="add-manual-price"
-                      className="vault-input"
-                      type="number"
-                      min="0"
-                      step="any"
-                      placeholder="選填即時或手動市價"
-                      disabled={mode === 'demo'}
-                      value={manualPriceInput}
-                      onChange={(e) => setManualPriceInput(e.target.value)}
-                    />
+                    {isLiveLocal && (
+                      <button
+                        type="button"
+                        className="override-toggle-btn"
+                        aria-expanded={manualPriceOpen}
+                        onClick={() => setManualPriceOpen((v) => !v)}
+                      >
+                        手動覆寫市價
+                      </button>
+                    )}
+                    {(!isLiveLocal || manualPriceOpen) && (
+                      <>
+                        <label htmlFor="add-manual-price">MANUAL PRICE (OPTIONAL)</label>
+                        <input
+                          id="add-manual-price"
+                          className="vault-input"
+                          type="number"
+                          min="0"
+                          step="any"
+                          placeholder="選填即時或手動市價"
+                          disabled={mode === 'demo'}
+                          value={manualPriceInput}
+                          onChange={(e) => setManualPriceInput(e.target.value)}
+                        />
+                      </>
+                    )}
                   </div>
                   <div className="vault-field">
                     <label htmlFor="add-long-term-target-price">LONG-TERM TARGET PRICE</label>
